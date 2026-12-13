@@ -18,8 +18,8 @@ for p in (CURRENT_DIR, PARENT_DIR):
 HERO_LABELS = {
     "hero1": "KNIGHT",
     "hero2": "RANGER",
-    "hero3": "MAGE",
-    "hero4": "PALADIN",
+    "hero3": "ASSASSIN",
+    "hero4": "MAGE",
 }
 
 LAYOUT_FILE = os.path.join(CURRENT_DIR, "layout_level_select.json")
@@ -37,8 +37,8 @@ def normalisasi_hero_id(nilai):
     mapping = {
         "hero1": "hero1", "1": "hero1", "knight": "hero1", "ksatria": "hero1",
         "hero2": "hero2", "2": "hero2", "ranger": "hero2", "pemanah": "hero2", "archer": "hero2",
-        "hero3": "hero3", "3": "hero3", "mage": "hero3", "penyihir": "hero3", "wizard": "hero3",
-        "hero4": "hero4", "4": "hero4", "paladin": "hero4", "assassin": "hero4",
+        "hero3": "hero3", "3": "hero3", "assassin": "hero3", "assasin": "hero3", "pembunuh": "hero3", "rogue": "hero3",
+        "hero4": "hero4", "4": "hero4", "mage": "hero4", "penyihir": "hero4", "wizard": "hero4",
     }
     return mapping.get(k, "hero1")
 

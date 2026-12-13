@@ -38,8 +38,8 @@ DEFAULT_ASSETS_DIR = next(
 HERO_LABELS = {
     "hero1": "KNIGHT",
     "hero2": "RANGER",
-    "hero3": "MAGE",
-    "hero4": "PALADIN",
+    "hero3": "ASSASSIN",
+    "hero4": "MAGE",
 }
 
 
@@ -53,8 +53,8 @@ def normalisasi_hero_id(nilai):
     mapping = {
         "hero1": "hero1", "1": "hero1", "knight": "hero1", "ksatria": "hero1",
         "hero2": "hero2", "2": "hero2", "ranger": "hero2", "pemanah": "hero2", "archer": "hero2",
-        "hero3": "hero3", "3": "hero3", "mage": "hero3", "penyihir": "hero3", "wizard": "hero3",
-        "hero4": "hero4", "4": "hero4", "paladin": "hero4", "assassin": "hero4",
+        "hero3": "hero3", "3": "hero3", "assassin": "hero3", "assasin": "hero3", "pembunuh": "hero3", "rogue": "hero3",
+        "hero4": "hero4", "4": "hero4", "mage": "hero4", "penyihir": "hero4", "wizard": "hero4",
     }
     return mapping.get(k, "hero1")
 
@@ -658,8 +658,8 @@ class MainMenuScreen:
         specs = [
             {"id": "hero1", "label": "KNIGHT", "paths": ("Character/hero1.png", "Character/hero1.jpg", "hero1.png"), "fallback": (195, 75, 65)},
             {"id": "hero2", "label": "RANGER", "paths": ("Character/hero2.png", "Character/hero2.jpg", "hero2.png"), "fallback": (55, 145, 92)},
-            {"id": "hero3", "label": "MAGE", "paths": ("Character/hero3.png", "Character/hero3.jpg", "hero3.png"), "fallback": (86, 92, 185)},
-            {"id": "hero4", "label": "PALADIN", "paths": ("Character/hero4.png", "Character/hero4.jpg", "hero4.png"), "fallback": (212, 156, 52)},
+            {"id": "hero3", "label": "ASSASSIN", "paths": ("Character/hero3.png", "Character/hero3.jpg", "hero3.png"), "fallback": (168, 58, 68)},
+            {"id": "hero4", "label": "MAGE", "paths": ("Character/hero4.png", "Character/hero4.jpg", "hero4.png"), "fallback": (86, 92, 185)},
         ]
         out = []
         for s in specs:
