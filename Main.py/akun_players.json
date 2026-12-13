@@ -1,0 +1,14 @@
+{
+  "123": {
+    "password": "yyyyy",
+    "hp": 100,
+    "hp_max": 100,
+    "defense": 0,
+    "potion": 1,
+    "gold": 50,
+    "kill": 0,
+    "kill_level": 0,
+    "level": 1,
+    "menang": false
+  }
+}
