@@ -94,12 +94,12 @@ def pakai_potion(player):
     return True, f"🧪 Pakai Potion (+50 HP). HP: {player['hp']}/{player['hp_max']}"
 
 
-def beli_potion(player):
-    if player["gold"] >= 15:
-        player["gold"] -= 15
+ def beli_potion(player):
+    if player["gold"] >= 30:
+        player["gold"] -= 30
         player["potion"] += 1
-        return True, "🛒 Beli 1 Potion (-15 Gold)."
-    return False, "Gold kurang! Butuh 15 Gold untuk Potion."
+        return True, "Beli 1 Potion (-30 Gold)."
+    return False, "Gold kurang! Butuh 30 Gold."
 
 
 def upgrade_armor(player):
