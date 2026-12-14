@@ -1157,7 +1157,7 @@ NAMA_AREA_LEVEL = {
     5: "Area 5: Boss Arena",
 }
 
-TARGET_KILL_LEVEL = {1: 3, 2: 4, 3: 5, 4: 6, 5: 3}
+TARGET_KILL_LEVEL = {1: 3, 2: 4, 3: 5, 4: 6, 5: 1}
 
 MONSTER_1_19 = [
     {"no": 1,  "nama": "Horned Goblin",        "hp": 80,  "hp_max": 80,  "attack": 12, "gold": 20, "sprite": "monster1.png"},
@@ -1178,48 +1178,87 @@ MONSTER_1_19 = [
     {"no": 16, "nama": "Three-Headed Chimera", "hp": 310, "hp_max": 310, "attack": 29, "gold": 75, "sprite": "monster16.png"},
     {"no": 17, "nama": "Cyclops Brute",        "hp": 300, "hp_max": 300, "attack": 28, "gold": 72, "sprite": "monster17.png"},
     {"no": 18, "nama": "Manticore Beast",      "hp": 320, "hp_max": 320, "attack": 30, "gold": 80, "sprite": "monster18.png"},
-    {"no": 19, "nama": "Lich Sorcerer Boss",   "hp": 380, "hp_max": 380, "attack": 32, "gold": 120, "sprite": "monster19.png"},
+    {"no": 19, "nama": "Infernal Dragon Boss", "hp": 750, "hp_max": 750, "attack": 40, "gold": 300, "sprite": "monster19.png", "is_boss": True},
 ]
 
 MUSUH_PER_LEVEL = {
     1: MONSTER_1_19[0:4],
     2: MONSTER_1_19[4:8],
     3: MONSTER_1_19[8:12],
-    4: MONSTER_1_19[12:16],
-    5: MONSTER_1_19[16:19],
+    4: MONSTER_1_19[12:18],
+    5: [MONSTER_1_19[18]],
 }
 
 SOAL_PER_LEVEL = {
     1: [
         {"soal": "27 + 18 = ?", "jawaban": 45},
-        {"soal": "73 - 29 = ?", "jawaban": 44},
+        {"soal": "34 + 29 = ?", "jawaban": 63},
+        {"soal": "48 + 25 = ?", "jawaban": 73},
         {"soal": "56 + 37 = ?", "jawaban": 93},
+        {"soal": "42 + 39 = ?", "jawaban": 81},
+        {"soal": "67 + 28 = ?", "jawaban": 95},
+        {"soal": "19 + 36 = ?", "jawaban": 55},
+        {"soal": "53 + 24 = ?", "jawaban": 77},
+        {"soal": "38 + 46 = ?", "jawaban": 84},
+        {"soal": "75 + 17 = ?", "jawaban": 92},
+        {"soal": "26 + 43 = ?", "jawaban": 69},
+        {"soal": "61 + 27 = ?", "jawaban": 88},
     ],
     2: [
-        {"soal": "14 x 6 = ?", "jawaban": 84},
         {"soal": "125 - 48 = ?", "jawaban": 77},
-        {"soal": "36 + 27 = ?", "jawaban": 63},
-        {"soal": "18 x 7 = ?", "jawaban": 126},
+        {"soal": "94 - 37 = ?", "jawaban": 57},
+        {"soal": "140 - 65 = ?", "jawaban": 75},
+        {"soal": "112 - 46 = ?", "jawaban": 66},
+        {"soal": "160 - 72 = ?", "jawaban": 88},
+        {"soal": "135 - 59 = ?", "jawaban": 76},
+        {"soal": "184 - 97 = ?", "jawaban": 87},
+        {"soal": "205 - 112 = ?", "jawaban": 93},
+        {"soal": "85 + 37 - 24 = ?", "jawaban": 98},
+        {"soal": "150 - 63 + 18 = ?", "jawaban": 105},
+        {"soal": "96 + 28 - 45 = ?", "jawaban": 79},
+        {"soal": "130 - 44 + 26 = ?", "jawaban": 112},
     ],
     3: [
-        {"soal": "144 : 12 = ?", "jawaban": 12},
-        {"soal": "225 : 15 = ?", "jawaban": 15},
-        {"soal": "48 x 7 = ?", "jawaban": 336},
-        {"soal": "350 - 175 = ?", "jawaban": 175},
-        {"soal": "128 + 96 = ?", "jawaban": 224},
+        {"soal": "14 x 6 = ?", "jawaban": 84},
+        {"soal": "18 x 7 = ?", "jawaban": 126},
+        {"soal": "24 x 5 = ?", "jawaban": 120},
+        {"soal": "19 x 8 = ?", "jawaban": 152},
+        {"soal": "27 x 4 = ?", "jawaban": 108},
+        {"soal": "32 x 6 = ?", "jawaban": 192},
+        {"soal": "15 x 9 = ?", "jawaban": 135},
+        {"soal": "28 x 7 = ?", "jawaban": 196},
+        {"soal": "(16 x 5) + 34 = ?", "jawaban": 114},
+        {"soal": "(25 x 7) - 35 = ?", "jawaban": 140},
+        {"soal": "(12 x 9) + 42 = ?", "jawaban": 150},
+        {"soal": "(22 x 8) - 18 = ?", "jawaban": 158},
     ],
     4: [
-        {"soal": "7 ^ 2 = ?", "jawaban": 49},
-        {"soal": "4 ^ 3 = ?", "jawaban": 64},
-        {"soal": "2 ^ 6 = ?", "jawaban": 64},
-        {"soal": "9 ^ 2 = ?", "jawaban": 81},
-        {"soal": "3 ^ 4 = ?", "jawaban": 81},
-        {"soal": "5 ^ 3 = ?", "jawaban": 125},
+        {"soal": "360 : 4 = ?", "jawaban": 90},
+        {"soal": "420 : 6 = ?", "jawaban": 70},
+        {"soal": "640 : 8 = ?", "jawaban": 80},
+        {"soal": "675 : 5 = ?", "jawaban": 135},
+        {"soal": "840 : 7 = ?", "jawaban": 120},
+        {"soal": "765 : 5 = ?", "jawaban": 153},
+        {"soal": "588 : 6 = ?", "jawaban": 98},
+        {"soal": "(144 : 12) x 7 = ?", "jawaban": 84},
+        {"soal": "(225 : 15) x 7 = ?", "jawaban": 105},
+        {"soal": "(180 : 4) + 68 = ?", "jawaban": 113},
+        {"soal": "(360 : 5) + 56 = ?", "jawaban": 128},
+        {"soal": "(480 : 6) x 2 - 16 = ?", "jawaban": 144},
     ],
     5: [
-        {"soal": "(144 : 12) + (3 ^ 3 x 2) - 10 = ?", "jawaban": 56},
-        {"soal": "(25 x 4) - (18 : 3) + 12 = ?", "jawaban": 106},
+        {"soal": "(144 : 12) + (4 ^ 3) - 8 = ?", "jawaban": 68},
+        {"soal": "(5 ^ 2 x 4) - (18 : 3) + 12 = ?", "jawaban": 106},
         {"soal": "(8 ^ 2) + (15 x 2) - 14 = ?", "jawaban": 80},
+        {"soal": "(6 ^ 2 x 3) - (84 : 7) = ?", "jawaban": 96},
+        {"soal": "(5 ^ 3) - (16 x 3) + 18 = ?", "jawaban": 95},
+        {"soal": "(2 ^ 6) + (96 : 8) x 3 = ?", "jawaban": 100},
+        {"soal": "(18 x 7) - (7 ^ 2) + 25 = ?", "jawaban": 102},
+        {"soal": "(3 ^ 4) + (135 : 9) x 2 = ?", "jawaban": 111},
+        {"soal": "(12 ^ 2 : 6) + (9 x 8) - 11 = ?", "jawaban": 85},
+        {"soal": "(7 ^ 2 x 2) - (108 : 9) + 28 = ?", "jawaban": 114},
+        {"soal": "(4 ^ 3) + (11 x 4) - 18 = ?", "jawaban": 90},
+        {"soal": "(9 ^ 2) + (160 : 8) x 2 - 9 = ?", "jawaban": 112},
     ],
 }
 
@@ -1236,7 +1275,9 @@ FALLBACK_BG_COLORS = {1: (45, 85, 55), 2: (68, 56, 38), 3: (38, 66, 88), 4: (66,
 
 def buat_antrean_soal(level):
     daftar = SOAL_PER_LEVEL.get(level) or SOAL_PER_LEVEL[1]
-    return [item.copy() for item in daftar]
+    antrean = [item.copy() for item in daftar]
+    random.shuffle(antrean)
+    return antrean
 
 
 def ambil_soal(level, antrean=None):
@@ -1249,7 +1290,7 @@ def ambil_soal(level, antrean=None):
 
 
 def buat_antrean_musuh(level=1):
-    mulai_idx_map = {1: 0, 2: 4, 3: 8, 4: 12, 5: 16}
+    mulai_idx_map = {1: 0, 2: 4, 3: 8, 4: 12, 5: 18}
     start_idx = mulai_idx_map.get(int(level or 1), 0)
     return [m.copy() for m in MONSTER_1_19[start_idx:]]
 
@@ -1257,7 +1298,7 @@ def buat_antrean_musuh(level=1):
 def ambil_musuh(level=1, antrean=None):
     if antrean is not None:
         if len(antrean) == 0:
-            antrean.extend(m.copy() for m in MONSTER_1_19)
+            antrean.extend(m.copy() for m in (MUSUH_PER_LEVEL.get(level) or MONSTER_1_19))
         return antrean.pop(0)
     daftar = MUSUH_PER_LEVEL.get(level) or MONSTER_1_19
     return daftar[0].copy()
@@ -1267,6 +1308,7 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
     player.setdefault("kill_level", 0)
     player.setdefault("menang", False)
     logs = []
+    is_boss = bool(musuh.get("is_boss"))
 
     if jawaban_user == kunci_jawaban:
         dmg_player = max(10, abs(int(kunci_jawaban)))
@@ -1275,6 +1317,8 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
         logs.append(f">> Serang {musuh['nama']} sebesar {dmg_player} DMG!")
     else:
         logs.append(f"Salah! Jawaban = {kunci_jawaban}. Meleset!")
+        if is_boss:
+            logs.append(f"!! {musuh['nama']} murka dan menyerang balik lebih keras!")
 
     if musuh["hp"] <= 0:
         musuh["hp"] = 0
@@ -1299,6 +1343,8 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
         return "menang", logs
 
     serangan_mentah = musuh.get("attack", 10) + random.randint(-2, 2)
+    if is_boss and jawaban_user != kunci_jawaban:
+        serangan_mentah = int(round(serangan_mentah * 1.5))
     dmg_musuh = max(1, serangan_mentah - player.get("defense", 0))
     player["hp"] -= dmg_musuh
     logs.append(f"<< {musuh['nama']} balas {dmg_musuh} DMG!")
@@ -1817,6 +1863,11 @@ def jalankan_battle(screen, clock, akun=None, start_level=1, assets_dir=None):
         "player_name": player_name,
     }
 
+    def _muat_sprite_musuh(m):
+        spr_file = m.get("sprite", "monster1.png")
+        ukuran = (170, 170) if m.get("is_boss") else (155, 155)
+        return load_img((f"Enemies/{spr_file}", spr_file, "Enemies/monster1.png"), ukuran, (95, 175, 75), assets_dir)
+
     def _muat_ulang_level(lv_target):
         nonlocal bg_img, antrean, musuh
         player["level"] = lv_target
@@ -1826,14 +1877,12 @@ def jalankan_battle(screen, clock, akun=None, start_level=1, assets_dir=None):
         bg_img = load_bg_for_level(lv_target, (WIDTH, 430), assets_dir)
         antrean = buat_antrean_musuh(lv_target)
         musuh = ambil_musuh(lv_target, antrean)
-        spr_file = musuh.get("sprite", "monster1.png")
-        monster_sprite.image = load_img((f"Enemies/{spr_file}", spr_file, "Enemies/monster1.png"), (155, 155), (95, 175, 75), assets_dir)
+        monster_sprite.image = _muat_sprite_musuh(musuh)
 
     bg_img = load_bg_for_level(player["level"], (WIDTH, 430), assets_dir)
     antrean = buat_antrean_musuh(player["level"])
     musuh = ambil_musuh(player["level"], antrean)
-    sprite_file = musuh.get("sprite", "monster1.png")
-    monster_img = load_img((f"Enemies/{sprite_file}", sprite_file, "Enemies/monster1.png"), (155, 155), (95, 175, 75), assets_dir)
+    monster_img = _muat_sprite_musuh(musuh)
 
     hero_sprite = FighterSprite(hero_img, (395, 315), facing=1, ring_img=ring_img)
     monster_sprite = FighterSprite(monster_img, (625, 315), facing=-1, ring_img=ring_img)
@@ -1896,9 +1945,10 @@ def jalankan_battle(screen, clock, akun=None, start_level=1, assets_dir=None):
                     level_baru = pending_next_level
                     pending_next_level = None
                     bg_img = load_bg_for_level(level_baru, (WIDTH, 430), assets_dir)
+                    if level_baru == MAX_LEVEL:
+                        antrean = buat_antrean_musuh(level_baru)
                     musuh = ambil_musuh(level_baru, antrean)
-                    new_sprite_file = musuh.get("sprite", "monster1.png")
-                    monster_sprite.image = load_img((f"Enemies/{new_sprite_file}", new_sprite_file, "Enemies/monster1.png"), (155, 155), (95, 175, 75), assets_dir)
+                    monster_sprite.image = _muat_sprite_musuh(musuh)
                     logs.append(f">> Memasuki Level {level_baru}: {musuh['nama']} muncul!")
                 continue
 
@@ -1938,8 +1988,7 @@ def jalankan_battle(screen, clock, akun=None, start_level=1, assets_dir=None):
                         clear_overlay.buka(level_sebelum, pending_next_level)
                     else:
                         musuh = ambil_musuh(player["level"], antrean)
-                        new_sprite_file = musuh.get("sprite", "monster1.png")
-                        monster_sprite.image = load_img((f"Enemies/{new_sprite_file}", new_sprite_file, "Enemies/monster1.png"), (155, 155), (95, 175, 75), assets_dir)
+                        monster_sprite.image = _muat_sprite_musuh(musuh)
                         logs.append(f">> Musuh baru: {musuh['nama']}!")
 
             if (

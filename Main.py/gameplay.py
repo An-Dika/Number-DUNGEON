@@ -27,6 +27,7 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
     player.setdefault("kill_level", 0)
     player.setdefault("menang", False)
     logs = []
+    is_boss = bool(musuh.get("is_boss"))
 
     if jawaban_user == kunci_jawaban:
         dmg_player = kunci_jawaban
@@ -35,6 +36,8 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
         logs.append(f">> Kamu menyerang {musuh['nama']} sebesar {dmg_player} DMG!")
     else:
         logs.append(f"❌ Salah! Jawaban yang benar = {kunci_jawaban}. Meleset!")
+        if is_boss:
+            logs.append(f"🔥 {musuh['nama']} murka dan menyerang balik lebih keras!")
 
     if musuh["hp"] <= 0:
         musuh["hp"] = 0
@@ -62,6 +65,8 @@ def proses_serang(player, musuh, jawaban_user, kunci_jawaban):
         return "menang", logs
 
     serangan_mentah = musuh["attack"] + random.randint(-2, 2)
+    if is_boss and jawaban_user != kunci_jawaban:
+        serangan_mentah = int(round(serangan_mentah * 1.5))
     dmg_musuh = max(1, serangan_mentah - player["defense"])
     player["hp"] -= dmg_musuh
     logs.append(f"<< {musuh['nama']} balas menyerang {dmg_musuh} DMG!")
