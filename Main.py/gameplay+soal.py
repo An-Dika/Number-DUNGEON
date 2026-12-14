@@ -290,11 +290,11 @@ def pakai_potion(player):
 
 
 def beli_potion(player):
-    if player["gold"] >= 15:
-        player["gold"] -= 15
+    if player["gold"] >= 30:
+        player["gold"] -= 30
         player["potion"] += 1
-        return True, "Beli 1 Potion (-15 Gold)."
-    return False, "Gold kurang! Butuh 15 Gold."
+        return True, "Beli 1 Potion (-30 Gold)."
+    return False, "Gold kurang! Butuh 30 Gold."
 
 
 def upgrade_armor(player):
@@ -1280,7 +1280,7 @@ def jalankan_battle(screen, clock, akun=None, start_level=1, assets_dir=None):
             (btn_attack, "ATTACK", sword_icon),
             (btn_potion, f"POTION x{player['potion']}", potion_icon),
             (btn_armor, "ARMOR 35G", armor_icon),
-            (btn_shop_potion, "BUY POTION 15G", buy_potion_icon),
+            (btn_shop_potion, "BUY POTION  30G", buy_potion_icon),
         ]
 
         controls_enabled = not (modal.aktif or gameover_overlay.aktif or clear_overlay.aktif or victory_overlay.aktif)
