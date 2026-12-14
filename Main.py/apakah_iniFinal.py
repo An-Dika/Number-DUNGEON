@@ -20,6 +20,7 @@ from database import get_progress, init_db, login_user, register_user
 WIDTH, HEIGHT = 1024, 640
 MAX_LEVEL = 5
 HANDLE_SIZE = 12
+HARGA_POTION = 30
 
 LAYOUT_INTRO_FILE = os.path.join(CURRENT_DIR, "layout_intro.json")
 LAYOUT_MENU_FILE = os.path.join(CURRENT_DIR, "layout_main_menu.json")
