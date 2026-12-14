@@ -290,11 +290,11 @@ def pakai_potion(player):
 
 
 def beli_potion(player):
-    if player["gold"] >= 15:
-        player["gold"] -= 15
+    if player["gold"] >= 30:
+        player["gold"] -= 30
         player["potion"] += 1
-        return True, "Beli 1 Potion (-15 Gold)."
-    return False, "Gold kurang! Butuh 15 Gold."
+        return True, "Beli 1 Potion (-30 Gold)."
+    return False, "Gold kurang! Butuh 30 Gold."
 
 
 def upgrade_armor(player):
