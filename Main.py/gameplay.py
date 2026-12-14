@@ -95,7 +95,7 @@ def pakai_potion(player):
 
 
 def beli_potion(player):
-    if player["gold"] >= 15:
+    if player["gold"] >= 30:
         player["gold"] -= 30
         player["potion"] += 1
         return True, "🛒 Beli 1 Potion (-30 Gold)."
