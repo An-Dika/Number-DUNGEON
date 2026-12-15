@@ -23,53 +23,100 @@ ASSETS_DIR = next(
     os.path.join(PARENT_DIR, "assets"),
 )
 
+_SFX_KLIK = None
+_SFX_PILIH = None
 
-# ==============================================================================
-# [1] PENGATURAN BACKSOUND (PYGAME.MIXER.MUSIC)
-# ==============================================================================
-def cari_file_backsound(assets_dir=ASSETS_DIR, base_dir=CURRENT_DIR, parent_dir=PARENT_DIR):
-    kandidat_rel = [
-        os.path.join("UI", "backsound.mp3"),
-        "converted_V1.mp3",
-        os.path.join("assets", "converted_V1.mp3"),
-        os.path.join("assets", "UI", "backsound.mp3"),
-        "backsound.mp3",
-    ]
-    roots = []
-    for folder in (assets_dir, base_dir, parent_dir):
-        if folder and os.path.isdir(folder) and folder not in roots:
-            roots.append(folder)
 
+def _pastikan_mixer():
+    if not pygame.mixer.get_init():
+        pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
+
+
+def _cari_mp3(kandidat_rel):
+    roots = [ASSETS_DIR, CURRENT_DIR, PARENT_DIR, os.path.join(ASSETS_DIR, "UI")]
     for root in roots:
+        if not root or not os.path.isdir(root):
+            continue
         for rel in kandidat_rel:
-            full_path = os.path.join(root, rel)
-            if os.path.isfile(full_path):
-                return full_path
+            p = os.path.join(root, rel)
+            if os.path.isfile(p):
+                return p
     return None
 
 
-def mulai_backsound(volume=0.35, loop=-1):
-    if not pygame.mixer.get_init():
-        try:
-            pygame.mixer.init()
-        except pygame.error:
-            return None
+def cari_file_backsound():
+    return _cari_mp3([
+        os.path.join("UI", "backsound.mp3"),
+        "backsound.mp3",
+        "converted_V1.mp3",
+        os.path.join("assets", "UI", "backsound.mp3"),
+        os.path.join("assets", "converted_V1.mp3"),
+    ])
 
+
+def cari_sfx_klik_mp3():
+    return _cari_mp3([
+        os.path.join("UI", "preview_6_V1.mp3"),
+        "preview_6_V1.mp3",
+        os.path.join("assets", "UI", "preview_6_V1.mp3"),
+    ])
+
+
+def cari_sfx_pilih_mp3():
+    return _cari_mp3([
+        os.path.join("UI", "ui_select.mp3"),
+        os.path.join("UI", "select.mp3"),
+        "ui_select.mp3",
+        "select.mp3",
+        os.path.join("assets", "UI", "ui_select.mp3"),
+    ])
+
+
+def muat_sfx_mp3():
+    global _SFX_KLIK, _SFX_PILIH
+    _pastikan_mixer()
+
+    path_klik = cari_sfx_klik_mp3()
+    if path_klik:
+        _SFX_KLIK = pygame.mixer.Sound(path_klik)
+        _SFX_KLIK.set_volume(0.8)
+
+    path_pilih = cari_sfx_pilih_mp3()
+    if path_pilih:
+        _SFX_PILIH = pygame.mixer.Sound(path_pilih)
+        _SFX_PILIH.set_volume(0.85)
+
+
+def putar_sfx_klik():
+    if _SFX_KLIK is None:
+        muat_sfx_mp3()
+    if _SFX_KLIK is not None:
+        _SFX_KLIK.stop()
+        _SFX_KLIK.play()
+
+
+def putar_sfx_pilih():
+    if _SFX_PILIH is None:
+        muat_sfx_mp3()
+    if _SFX_PILIH is not None:
+        _SFX_PILIH.stop()
+        _SFX_PILIH.play()
+    else:
+        putar_sfx_klik()
+
+
+def mulai_backsound(volume=0.35, loop=-1):
+    _pastikan_mixer()
     path_audio = cari_file_backsound()
     if not path_audio:
         return None
-
-    try:
-        pygame.mixer.music.load(path_audio)
-        pygame.mixer.music.set_volume(volume)
-        pygame.mixer.music.play(loop)
-        return path_audio
-    except pygame.error:
-        return None
+    pygame.mixer.music.load(path_audio)
+    pygame.mixer.music.set_volume(volume)
+    pygame.mixer.music.play(loop)
+    return path_audio
 
 
 def putar_bgm(nama_track=None, volume=0.35, loop=-1):
-    """Kompatibel jika ada pemanggilan putar_bgm(...) dari alur game."""
     if not pygame.mixer.music.get_busy():
         return mulai_backsound(volume=volume, loop=loop)
     return None
@@ -77,15 +124,9 @@ def putar_bgm(nama_track=None, volume=0.35, loop=-1):
 
 def hentikan_backsound():
     if pygame.mixer.get_init():
-        try:
-            pygame.mixer.music.stop()
-        except pygame.error:
-            pass
+        pygame.mixer.music.stop()
 
 
-# ==============================================================================
-# [2] PEMUAT MODUL OTOMATIS (PERUBAHAN DI TIAP FILE LANGSUNG TERBACA)
-# ==============================================================================
 def _muat_modul_dari_file(file_path, nama_modul):
     if not os.path.isfile(file_path):
         return None
@@ -101,7 +142,6 @@ def _muat_modul_dari_file(file_path, nama_modul):
 def _cari_dan_muat_modul(nama_dasar, nama_file_prioritas=()):
     roots = [CURRENT_DIR, PARENT_DIR]
     kandidat_file = list(nama_file_prioritas) + [f"{nama_dasar}.py"]
-
     for root in roots:
         if not root or not os.path.isdir(root):
             continue
@@ -111,7 +151,6 @@ def _cari_dan_muat_modul(nama_dasar, nama_file_prioritas=()):
                 mod = _muat_modul_dari_file(full_path, f"dinamis_{nama_dasar}_{os.path.splitext(fn)[0]}")
                 if mod is not None:
                     return mod
-
     try:
         return importlib.import_module(nama_dasar)
     except ImportError:
@@ -121,7 +160,6 @@ def _cari_dan_muat_modul(nama_dasar, nama_file_prioritas=()):
 def _import_gameplay():
     roots = [CURRENT_DIR, PARENT_DIR]
     prioritas_file = ("gameplaydansoal.py", "gameplay+soal.py", "battle.py", "pertarungan.py")
-
     for root in roots:
         if not root or not os.path.isdir(root):
             continue
@@ -131,15 +169,12 @@ def _import_gameplay():
                 mod = _muat_modul_dari_file(full_path, f"dinamis_gameplay_{os.path.splitext(fn)[0]}")
                 if mod is not None and callable(getattr(mod, "jalankan_battle", None)):
                     return mod
-
-    # Cek gameplay.py hanya jika benar-benar punya fungsi jalankan_battle
     for root in roots:
         full_path = os.path.join(root, "gameplay.py")
         if os.path.isfile(full_path):
             mod = _muat_modul_dari_file(full_path, "dinamis_gameplay_py")
             if mod is not None and callable(getattr(mod, "jalankan_battle", None)):
                 return mod
-
     raise FileNotFoundError(
         "Tidak ditemukan file gameplay (seperti gameplaydansoal.py) yang memiliki fungsi 'jalankan_battle'."
     )
@@ -151,9 +186,6 @@ def _keluar_aplikasi():
     sys.exit()
 
 
-# ==============================================================================
-# [3] ALUR UTAMA GAME (INTRO -> MAIN MENU -> LEVEL SELECT -> GAMEPLAY)
-# ==============================================================================
 def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -161,6 +193,7 @@ def main():
     clock = pygame.time.Clock()
 
     mulai_backsound(volume=0.35, loop=-1)
+    muat_sfx_mp3()
 
     intro_mod = _cari_dan_muat_modul("intro")
     main_menu_mod = _cari_dan_muat_modul("main_menu")
@@ -172,36 +205,21 @@ def main():
     level_terpilih = 1
 
     while True:
-        # 1. INTRO (LOGIN / REGISTER)
         if halaman == "intro":
             if intro_mod is None or not callable(getattr(intro_mod, "jalankan_intro", None)):
                 halaman = "main_menu"
                 continue
-
             akun_aktif = intro_mod.jalankan_intro(
-                screen,
-                clock,
-                WIDTH,
-                HEIGHT,
-                assets_dir=ASSETS_DIR,
-                edit_layout=False,
+                screen, clock, WIDTH, HEIGHT, assets_dir=ASSETS_DIR, edit_layout=False
             )
             if akun_aktif:
                 halaman = "main_menu"
 
-        # 2. MAIN MENU -> EXIT keluar dari permainan
         elif halaman == "main_menu":
             if main_menu_mod is None or not callable(getattr(main_menu_mod, "jalankan_main_menu", None)):
                 _keluar_aplikasi()
-
             hasil_menu = main_menu_mod.jalankan_main_menu(
-                screen,
-                clock,
-                WIDTH,
-                HEIGHT,
-                assets_dir=ASSETS_DIR,
-                akun=akun_aktif,
-                edit_layout=False,
+                screen, clock, WIDTH, HEIGHT, assets_dir=ASSETS_DIR, akun=akun_aktif, edit_layout=False
             )
             aksi = (hasil_menu or {}).get("action")
             if aksi == "start":
@@ -212,12 +230,10 @@ def main():
             else:
                 _keluar_aplikasi()
 
-        # 3. LEVEL SELECT -> EXIT kembali ke Main Menu
         elif halaman == "level_select":
             if level_select_mod is None or not callable(getattr(level_select_mod, "jalankan_level_select", None)):
                 halaman = "main_menu"
                 continue
-
             hasil_lv = level_select_mod.jalankan_level_select(
                 screen,
                 clock,
@@ -231,15 +247,12 @@ def main():
             aksi_lv = (hasil_lv or {}).get("action")
             if aksi_lv == "play_level":
                 akun_aktif = (hasil_lv or {}).get("akun") or akun_aktif
-                level_terpilih = max(
-                    1, min(MAX_LEVEL, int((hasil_lv or {}).get("level") or 1))
-                )
+                level_terpilih = max(1, min(MAX_LEVEL, int((hasil_lv or {}).get("level") or 1)))
                 halaman = "gameplay"
             else:
                 akun_aktif = (hasil_lv or {}).get("akun") or akun_aktif
                 halaman = "main_menu"
 
-        # 4. GAMEPLAY -> EXIT kembali ke Level Select
         elif halaman == "gameplay":
             hasil_battle = gameplay_mod.jalankan_battle(
                 screen,
