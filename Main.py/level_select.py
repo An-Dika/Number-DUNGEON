@@ -26,6 +26,20 @@ LAYOUT_FILE = os.path.join(CURRENT_DIR, "layout_level_select.json")
 HANDLE_SIZE = 12
 
 
+def sfx_klik():
+    main_mod = sys.modules.get("__main__")
+    fn = getattr(main_mod, "putar_sfx_klik", None)
+    if callable(fn):
+        fn()
+
+
+def sfx_pilih():
+    main_mod = sys.modules.get("__main__")
+    fn = getattr(main_mod, "putar_sfx_pilih", None)
+    if callable(fn):
+        fn()
+
+
 # ==============================================================================
 # [2] FUNGSI BANTUAN (HELPER) PENCARIAN & PEMUATAN ASET GAMBAR
 # ==============================================================================
@@ -345,6 +359,11 @@ class LevelSelectScreen:
             self.pesan = f"Level {lv} masih terkunci!"
             return None
 
+        self.selected_level = lv
+        sel_r = self.level_rects[lv - 1]
+        self.hero_marker_rect.centerx = sel_r.centerx
+        self.hero_marker_rect.bottom = sel_r.top - 4
+
         akun_terupdate = dict(self.akun)
         prog = dict(akun_terupdate.get("progress") or {})
         prog["level"] = lv
@@ -477,28 +496,38 @@ class LevelSelectScreen:
                 lv = idx + 1
                 if rect.collidepoint(pos):
                     if lv > self.max_unlocked_level:
+                        sfx_klik()
                         self.pesan = f"Level {lv} masih terkunci!"
                         return None
+                    sfx_pilih()
                     self.pesan = ""
                     return self._mulai_level(lv)
 
             if self.exit_rect.collidepoint(pos):
+                sfx_klik()
                 return self._kembali_ke_main_menu()
 
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
+                sfx_klik()
                 return self._kembali_ke_main_menu()
             if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                sfx_pilih()
                 return self._mulai_level(self.selected_level)
             if event.key in (pygame.K_1, pygame.K_KP1):
+                sfx_pilih()
                 return self._mulai_level(1)
             if event.key in (pygame.K_2, pygame.K_KP2):
+                sfx_pilih()
                 return self._mulai_level(2)
             if event.key in (pygame.K_3, pygame.K_KP3):
+                sfx_pilih()
                 return self._mulai_level(3)
             if event.key in (pygame.K_4, pygame.K_KP4):
+                sfx_pilih()
                 return self._mulai_level(4)
             if event.key in (pygame.K_5, pygame.K_KP5):
+                sfx_pilih()
                 return self._mulai_level(5)
 
         return None
