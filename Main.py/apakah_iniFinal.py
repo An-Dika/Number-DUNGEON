@@ -19,62 +19,82 @@ CANDIDATE_ASSETS = [
 ASSETS_DIR = next((p for p in CANDIDATE_ASSETS if os.path.exists(p)), os.path.join(CURRENT_DIR, "assets"))
 
 
+import os
+import pygame
+
+
 # ==============================================================================
-# [1] PENGATURAN MUSIK LATAR (BGM)
+# [BACKSOUND] PEMANGGIL & PEMUTAR MUSIK LATAR (PYGAME.MIXER.MUSIC)
 # ==============================================================================
-def _cari_file_audio(rel_paths):
-    for root in (ASSETS_DIR, CURRENT_DIR, PARENT_DIR):
-        if not root or not os.path.isdir(root):
-            continue
-        for rel in rel_paths:
-            full = os.path.join(root, rel)
-            if os.path.isfile(full):
-                return full
+def cari_file_backsound(assets_dir, base_dir=None, parent_dir=None):
+    """
+    Mencari file backsound berdasarkan lokasi & nama file yang sudah ada:
+    - assets/UI/backsound.mp3
+    - assets/converted_V1.mp3 (dan converted_V1.mp3 di folder proyek)
+    """
+    kandidat_rel = [
+        os.path.join("UI", "backsound.mp3"),
+        "converted_V1.mp3",
+        os.path.join("assets", "converted_V1.mp3"),
+        os.path.join("assets", "UI", "backsound.mp3"),
+        "backsound.mp3",
+    ]
+
+    daftar_root = []
+    for folder in (assets_dir, base_dir, parent_dir):
+        if folder and os.path.isdir(folder) and folder not in daftar_root:
+            daftar_root.append(folder)
+
+    for root in daftar_root:
+        for rel in kandidat_rel:
+            full_path = os.path.join(root, rel)
+            if os.path.isfile(full_path):
+                return full_path
+
     return None
 
 
-def putar_bgm(nama_track, volume=0.35):
-    """Memutar musik latar sesuai halaman tanpa menghentikan game jika file belum ada."""
+def mulai_backsound(assets_dir, base_dir=None, parent_dir=None, volume=0.35, loop=-1):
+    """Menginisialisasi mixer dan memutar backsound secara loop."""
     if not pygame.mixer.get_init():
-        return
+        try:
+            pygame.mixer.init()
+        except pygame.error as err:
+            print(f"[BACKSOUND] Gagal inisialisasi mixer: {err}")
+            return None
 
-    track_map = {
-        "intro_menu": (
-            "Audio/menu_theme.ogg",
-            "Audio/menu_theme.mp3",
-            "Audio/bgm_menu.ogg",
-            "Audio/bgm_menu.mp3",
-            "music/menu.ogg",
-            "music/menu.mp3",
-        ),
-        "level_select": (
-            "Audio/map_theme.ogg",
-            "Audio/map_theme.mp3",
-            "Audio/menu_theme.ogg",
-            "Audio/menu_theme.mp3",
-            "music/map.ogg",
-            "music/menu.mp3",
-        ),
-        "battle": (
-            "Audio/battle_theme.ogg",
-            "Audio/battle_theme.mp3",
-            "Audio/bgm_battle.ogg",
-            "Audio/bgm_battle.mp3",
-            "music/battle.ogg",
-            "music/battle.mp3",
-        ),
-    }
-
-    path = _cari_file_audio(track_map.get(nama_track, ()))
-    if not path:
-        return
+    path_audio = cari_file_backsound(assets_dir, base_dir=base_dir, parent_dir=parent_dir)
+    if not path_audio:
+        print("[BACKSOUND] File MP3 tidak ditemukan di folder lokal.")
+        return None
 
     try:
-        pygame.mixer.music.load(path)
+        pygame.mixer.music.load(path_audio)
         pygame.mixer.music.set_volume(volume)
-        pygame.mixer.music.play(-1)
-    except pygame.error:
-        pass
+        pygame.mixer.music.play(loop)
+        print(f"[BACKSOUND] Memutar: {path_audio}")
+        return path_audio
+    except pygame.error as err:
+        print(f"[BACKSOUND] Gagal memutar file '{path_audio}': {err}")
+        return None
+
+
+def toggle_mute_backsound(muted, volume=0.35):
+    """Mengaktifkan/menonaktifkan volume backsound (misalnya saat tekan tombol M)."""
+    if not pygame.mixer.get_init():
+        return muted
+    muted_baru = not muted
+    pygame.mixer.music.set_volume(0.0 if muted_baru else volume)
+    return muted_baru
+
+
+def hentikan_backsound():
+    """Menghentikan backsound saat keluar dari game."""
+    if pygame.mixer.get_init():
+        try:
+            pygame.mixer.music.stop()
+        except pygame.error:
+            pass
 
 
 # ==============================================================================
@@ -107,7 +127,19 @@ def main():
     except pygame.error:
         pass
 
+    pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
+    pygame.display.set_caption("Dungeon of Numbers")
+    clock = pygame.time.Clock()
+
+    # Panggil backsound utama
+    mulai_backsound(
+        assets_dir=ASSETS_DIR,
+        base_dir=CURRENT_DIR,
+        parent_dir=PARENT_DIR,
+        volume=0.35,
+        loop=-1,
+    )
     pygame.display.set_caption("Dungeon of Numbers")
     clock = pygame.time.Clock()
 
