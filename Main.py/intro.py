@@ -19,6 +19,13 @@ LAYOUT_FILE = os.path.join(CURRENT_DIR, "layout_intro.json")
 HANDLE_SIZE = 12
 
 
+def sfx_klik():
+    main_mod = sys.modules.get("__main__")
+    fn = getattr(main_mod, "putar_sfx_klik", None)
+    if callable(fn):
+        fn()
+
+
 # ==============================================================================
 # [2] CLASS LAYAR LOGIN / BUAT AKUN (INTRO) + GESER & RESIZE KOTAK/TEKS
 # ==============================================================================
@@ -418,12 +425,16 @@ class IntroLoginScreen:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             pos = event.pos
             if self.user_rect.collidepoint(pos):
+                sfx_klik()
                 self.active_field = "username"
             elif self.pass_rect.collidepoint(pos):
+                sfx_klik()
                 self.active_field = "password"
             elif self.submit_rect.collidepoint(pos):
+                sfx_klik()
                 return self._submit()
             elif self.toggle_rect.collidepoint(pos):
+                sfx_klik()
                 if self.mode == "login":
                     self.mode = "register"
                     self._set_pesan("User min. 3 huruf & pass min. 6 huruf.", (58, 38, 18))
@@ -433,8 +444,10 @@ class IntroLoginScreen:
 
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_TAB:
+                sfx_klik()
                 self.active_field = "password" if self.active_field == "username" else "username"
             elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                sfx_klik()
                 return self._submit()
             elif event.key == pygame.K_BACKSPACE:
                 if self.active_field == "username":
