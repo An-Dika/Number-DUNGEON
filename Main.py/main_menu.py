@@ -25,6 +25,20 @@ LAYOUT_FILE = os.path.join(CURRENT_DIR, "layout_main_menu.json")
 HANDLE_SIZE = 12
 
 
+def sfx_klik():
+    main_mod = sys.modules.get("__main__")
+    fn = getattr(main_mod, "putar_sfx_klik", None)
+    if callable(fn):
+        fn()
+
+
+def sfx_pilih():
+    main_mod = sys.modules.get("__main__")
+    fn = getattr(main_mod, "putar_sfx_pilih", None)
+    if callable(fn):
+        fn()
+
+
 # ==============================================================================
 # [2] FUNGSI BANTUAN (HELPER) PENCARIAN & PEMUATAN ASET GAMBAR
 # ==============================================================================
@@ -555,14 +569,18 @@ class MainMenuScreen:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             pos = event.pos
             self.name_input_active = self.input_rect.collidepoint(pos)
+            if self.name_input_active:
+                sfx_klik()
 
             if self.frame_rect.collidepoint(pos):
+                sfx_pilih()
                 self.selected_avatar_idx = (self.selected_avatar_idx + 1) % len(self.avatars)
                 self.akun["avatar_id"] = self.avatars[self.selected_avatar_idx]["id"]
                 self.pesan = ""
 
             for idx, rect in enumerate(self.hero_rects):
                 if rect.collidepoint(pos):
+                    sfx_pilih()
                     self.selected_hero_idx = idx
                     self.akun["hero_id"] = self.heroes[idx]["id"]
                     self.akun["hero_label"] = self.heroes[idx]["label"]
@@ -571,12 +589,15 @@ class MainMenuScreen:
                     self.pesan = ""
 
             if self.start_rect.collidepoint(pos):
+                sfx_klik()
                 return self._mulai_game()
             if self.exit_rect.collidepoint(pos):
+                sfx_klik()
                 return self._kembali_ke_login()
 
         elif event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                sfx_klik()
                 return self._mulai_game()
             if self.name_input_active:
                 if event.key == pygame.K_BACKSPACE:
